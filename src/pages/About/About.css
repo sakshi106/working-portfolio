@@ -1,0 +1,248 @@
+/* About.css — Blue + Aqua Neon (Premium)
+   Theme: Blue + Aqua Neon
+   Animation Style: Strong Glow + Pulse
+
+   Instructions: paste this as src/pages/About/About.css
+   - Ensure `lucide-react` is installed: npm install lucide-react
+   - Add your profile image at ../../assets/profile.png
+   - Video: /video/ecom-hero.mp4 (or replace source)
+
+   Features included:
+   - Deep navy background with blue & aqua radial highlights
+   - Glassmorphism cards with strong neon glow & pulsating accents
+   - Hover 3D transforms on cards and icons
+   - Loading shimmer for hero title and subtle pulsing lights
+   - Entrance animations with stagger
+   - Accessible focus styles
+*/
+
+:root{
+  --bg:#030617; /* deep navy */
+  --panel:#071024;
+  --glass: rgba(255,255,255,0.03);
+  --muted: rgba(255,255,255,0.75);
+  --accent-1: #00d4ff; /* aqua */
+  --accent-2: #2bb7ff; /* bright blue */
+  --accent-3: #5ec8ff; /* soft cyan */
+  --neon-glow: 0 12px 40px rgba(43,183,255,0.12), 0 4px 18px rgba(0,212,255,0.06);
+  --card-radius:18px;
+  --transition:360ms cubic-bezier(.2,.9,.3,1);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  padding:36px 28px;
+  background: radial-gradient(800px 300px at 10% 12%, rgba(43,183,255,0.035), transparent 6%),
+              radial-gradient(700px 280px at 90% 88%, rgba(92,200,255,0.02), transparent 6%),
+              var(--bg);
+  color:#e8f7ff;
+  -webkit-font-smoothing:antialiased;
+}
+
+.about-page{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:42px;
+}
+
+/* ---------- HERO ---------- */
+.hero-section{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  min-height:480px;
+  display:flex;
+  align-items:stretch;
+  background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008));
+  box-shadow: var(--neon-glow);
+}
+
+.hero-bg{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:brightness(.28) contrast(.95) saturate(1.05);
+  z-index:0;
+  transform:scale(1.04);
+}
+
+.hero-overlay{
+  position:absolute; inset:0;
+  background: linear-gradient(120deg, rgba(0,212,255,0.06), rgba(43,183,255,0.03));
+  mix-blend-mode:overlay; z-index:1;
+}
+
+.hero-content{
+  position:relative; z-index:3; display:grid; grid-template-columns:320px 1fr; gap:28px; padding:46px;
+}
+
+.hero-left{display:flex; align-items:center; justify-content:center}
+
+.profile-glow{
+  width:280px; height:280px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background: radial-gradient(circle at 30% 35%, rgba(0,212,255,0.12), transparent 20%), rgba(255,255,255,0.02);
+  box-shadow: 0 30px 80px rgba(43,183,255,0.12), inset 0 1px 0 rgba(255,255,255,0.02);
+  border:1px solid rgba(94,200,255,0.08);
+  transition: transform var(--transition), box-shadow var(--transition);
+  transform-origin:center;
+}
+
+.profile-pic{width:240px; height:240px; border-radius:50%; object-fit:cover; border:6px solid rgba(0,0,0,0.35); box-shadow:0 12px 34px rgba(43,183,255,0.14)}
+
+.profile-glow:hover{transform:translateY(-8px) scale(1.02); box-shadow:0 48px 120px rgba(43,183,255,0.22)}
+
+.hero-right{padding:6px 12px}
+
+.hero-title{
+  font-size:42px; margin:0 0 8px 0; font-weight:800; letter-spacing:-0.6px; color:#fff; line-height:1.02;
+}
+
+.hero-title span{color:var(--accent-1); text-shadow:0 8px 40px rgba(0,212,255,0.16)}
+
+/* loading shimmer under title */
+.title-shimmer{
+  display:inline-block; width:80px; height:6px; margin-left:12px; vertical-align:middle; border-radius:999px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(0,212,255,0.16), rgba(255,255,255,0.06));
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+.hero-subtitle{margin:6px 0 12px 0; color:var(--muted); font-weight:600}
+.hero-desc{color:rgba(232,247,255,0.92); max-width:720px}
+
+.hero-buttons{display:flex; gap:12px; margin-top:10px}
+
+.btn-primary, .btn-outline{padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer; transition:all var(--transition); border:0}
+
+.btn-primary{
+  background: linear-gradient(90deg, rgba(43,183,255,0.14), rgba(94,200,255,0.06));
+  color:#00121a;
+  box-shadow: 0 12px 40px rgba(43,183,255,0.12);
+  border:1px solid rgba(0,212,255,0.18);
+}
+
+.btn-primary:hover{transform:translateY(-6px) scale(1.02); box-shadow:0 30px 80px rgba(43,183,255,0.22)}
+
+.btn-outline{background:transparent; color:var(--accent-2); border:1px solid rgba(43,183,255,0.12);}
+.btn-outline:hover{background:linear-gradient(90deg, rgba(0,212,255,0.04), rgba(43,183,255,0.03)); transform:translateY(-6px)}
+
+/* ---------- SECTION BASE ---------- */
+.section-title{font-size:20px; color:#f0feff; margin:0 0 14px 0; font-weight:800}
+section{border-radius:var(--card-radius); padding:20px; border:1px solid rgba(255,255,255,0.03); background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.008)); box-shadow:var(--neon-glow)}
+
+.summary-text{color:var(--muted); margin:0}
+
+/* ---------- SKILLS ---------- */
+.skill-categories{display:flex; gap:16px; align-items:stretch; flex-wrap:wrap}
+.skill-card{position:relative; padding:18px; border-radius:14px; min-width:220px; flex:1 1 260px; transition:transform var(--transition), box-shadow var(--transition); border:1px solid rgba(0,212,255,0.04); overflow:hidden}
+
+/* neon accent line */
+.skill-card::before{content:""; position:absolute; left:0; top:0; height:4px; width:100%; background:linear-gradient(90deg, var(--accent-1), var(--accent-2)); transform:scaleX(0); transform-origin:left; transition:transform 420ms cubic-bezier(.2,.9,.3,1)}
+.skill-card:hover::before{transform:scaleX(1)}
+
+.skill-card:hover{transform:translateY(-10px); box-shadow:0 36px 90px rgba(43,183,255,0.12)}
+.skill-icon{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(180deg, rgba(0,212,255,0.06), rgba(43,183,255,0.04)); color:var(--accent-1); box-shadow:0 10px 30px rgba(43,183,255,0.06)}
+
+.skill-card h3{margin:0; font-size:16px}
+.skill-card ul{margin:8px 0 0 18px; color:var(--muted)}
+
+/* ---------- TIMELINE ---------- */
+.timeline{display:flex; flex-direction:column; gap:14px}
+.timeline-item{display:flex; gap:16px; align-items:flex-start; padding:12px; border-radius:12px; transition:transform var(--transition)}
+.timeline-item:hover{transform:translateX(8px)}
+.timeline-icon{width:46px; height:46px; padding:8px; border-radius:10px; background:rgba(0,212,255,0.06); color:var(--accent-2)}
+.timeline-content h3{margin:0; font-size:15px}
+.timeline-year{font-size:13px; color:var(--muted); margin:6px 0}
+
+/* ---------- SERVICES ---------- */
+.services-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+.service-card{position:relative; padding:16px; border-radius:12px; min-height:110px; display:flex; flex-direction:column; gap:12px; transition:transform var(--transition), box-shadow var(--transition); border:1px solid rgba(0,212,255,0.03); overflow:hidden}
+.service-card:hover{transform:translateY(-12px) rotateX(1deg); box-shadow:0 48px 110px rgba(43,183,255,0.16)}
+
+/* pulsing neon orb */
+.service-card::after{content:""; position:absolute; right:-60px; top:-60px; width:160px; height:160px; background:radial-gradient(circle, rgba(0,212,255,0.18) 0%, rgba(43,183,255,0.06) 30%, transparent 60%); filter:blur(24px); opacity:0; transform:scale(.8); transition:all 520ms ease}
+.service-card:hover::after{opacity:1; transform:scale(1);}
+
+.service-icon{width:38px; height:38px; padding:6px; border-radius:10px; background:linear-gradient(90deg, rgba(0,212,255,0.12), rgba(43,183,255,0.06)); color:var(--accent-2)}
+
+/* ---------- PHILOSOPHY / JOURNEY / ACHIEVEMENTS ---------- */
+.philosophy-text, .journey-box p{color:var(--muted); margin:0}
+.journey-box{display:flex; gap:12px; align-items:center}
+.journey-icon{width:36px; height:36px; padding:6px; border-radius:10px; color:var(--accent-1); background:rgba(0,212,255,0.06)}
+
+.achievements-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px}
+.achievement-card{display:flex; gap:10px; align-items:center; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+.achievement-icon{width:34px; height:34px; padding:6px; border-radius:10px; color:var(--accent-2); background:rgba(43,183,255,0.06)}
+
+/* ---------- PERSONAL ---------- */
+.personal-grid{display:flex; gap:12px; flex-wrap:wrap}
+.personal-card{padding:12px; border-radius:12px; min-width:220px; display:flex; gap:12px; align-items:center; border:1px solid rgba(255,255,255,0.03)}
+.personal-icon{width:34px; height:34px; padding:6px; border-radius:10px; background:rgba(0,212,255,0.06); color:var(--accent-1)}
+
+/* ---------- CTA ---------- */
+.cta-section{display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px}
+.cta-section h2{margin:6px 0 0 0; font-size:22px}
+.cta-buttons{display:flex; gap:12px}
+
+/* ---------- MICRO INTERACTIONS ---------- */
+/* icon hover glow */
+.skill-icon:hover, .timeline-icon:hover, .service-icon:hover, .achievement-icon:hover, .personal-icon:hover{
+  transform:translateY(-8px) scale(1.08);
+  box-shadow:0 28px 70px rgba(43,183,255,0.18);
+}
+
+/* pulse animation for accent elements */
+@keyframes neonPulse{
+  0%{box-shadow:0 0 0 0 rgba(0,212,255,0.06)}
+  50%{box-shadow:0 0 40px 8px rgba(43,183,255,0.06)}
+  100%{box-shadow:0 0 0 0 rgba(0,212,255,0.02)}
+}
+
+.pulse{animation:neonPulse 2.4s infinite ease-in-out}
+
+/* small focus styles */
+:focus{outline:none}
+.btn-primary:focus, .btn-outline:focus, .service-card:focus, .skill-card:focus{outline:3px solid rgba(43,183,255,0.12); outline-offset:6px}
+
+/* entrance animations */
+@keyframes floatInUp{from{opacity:0; transform:translateY(18px) scale(.995)} to{opacity:1; transform:translateY(0) scale(1)}}
+.about-page > section{animation: floatInUp 520ms cubic-bezier(.22,.9,.35,1) both}
+.about-page > section:nth-child(1){animation-delay:0ms}
+.about-page > section:nth-child(2){animation-delay:60ms}
+.about-page > section:nth-child(3){animation-delay:120ms}
+.about-page > section:nth-child(4){animation-delay:180ms}
+.about-page > section:nth-child(5){animation-delay:240ms}
+.about-page > section:nth-child(6){animation-delay:300ms}
+.about-page > section:nth-child(7){animation-delay:360ms}
+.about-page > section:nth-child(8){animation-delay:420ms}
+.about-page > section:nth-child(9){animation-delay:480ms}
+.about-page > section:nth-child(10){animation-delay:540ms}
+
+/* ---------- UTILITIES ---------- */
+.text-muted{color:var(--muted)}
+.flex{display:flex}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .hero-content{grid-template-columns:1fr; padding:30px; gap:18px}
+  .profile-glow{width:200px;height:200px}
+  .profile-pic{width:170px;height:170px}
+  .hero-title{font-size:30px}
+  body{padding:20px}
+}
+@media (max-width:640px){
+  .about-page{gap:26px}
+  .skill-categories{flex-direction:column}
+  .personal-grid{flex-direction:column}
+  .hero-section{min-height:520px}
+}
+
+/* ---------- SMALL HELPERS FOR JS INTERACTIONS (optional) ---------- */
+/* add .pulse class to elements you want to pulse via JS
+   add .title-shimmer inside hero title for loading shimmer */
+
+/* ---------- END ---------- */
